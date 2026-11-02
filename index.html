@@ -136,6 +136,53 @@
     .hero-btns{flex-direction:column;align-items:center;}
     section{padding:4rem 1.25rem;}
   }
+ :root {
+ --bee-accent: var(--accent);   /* your #D4DC6A */
+  --bee-ink: var(--bg);
+  --bee-text: var(--text);
+  --bee-comb: var(--border);
+  --bee-bg: var(--bg);
+  --bee-loop: 7s;
+}
+.hero-video-wrap { background: var(--bee-bg); }
+.hero-bee { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+ 
+.bee-path { animation: bee-fly var(--bee-loop) infinite; }
+@keyframes bee-fly {
+  0%   { transform: translate(1750px, -100px); animation-timing-function: ease-in-out; }
+  14%  { transform: translate(1400px, 140px);  animation-timing-function: ease-in-out; }
+  25%  { transform: translate(1020px, 330px);  animation-timing-function: ease-out; }
+  34%  { transform: translate(1150px, 458px); }
+  48%  { transform: translate(1150px, 458px);  animation-timing-function: ease-in; }
+  58%  { transform: translate(1330px, 330px);  animation-timing-function: ease-in-out; }
+  68%  { transform: translate(1560px, 170px);  animation-timing-function: ease-in; }
+  78%  { transform: translate(1750px, -100px); }
+  100% { transform: translate(1750px, -100px); }
+}
+.bee-bob { animation: bee-bob .7s ease-in-out infinite alternate; }
+@keyframes bee-bob { from { transform: translateY(-3px) rotate(-3deg); } to { transform: translateY(3px) rotate(3deg); } }
+ 
+.bee-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: bee-flap .09s linear infinite alternate; }
+.bee-wing.back { animation-delay: -.045s; }
+@keyframes bee-flap { from { transform: rotate(-28deg) scaleY(1); } to { transform: rotate(8deg) scaleY(.55); } }
+ 
+.clip-l { animation: bee-splitL var(--bee-loop) infinite; }
+.clip-r { animation: bee-splitR var(--bee-loop) infinite; }
+@keyframes bee-splitL { 0%,36% { transform: translateX(0); } 40%,70% { transform: translateX(-20px); } 80%,100% { transform: translateX(0); } }
+@keyframes bee-splitR { 0%,36% { transform: translateX(0); } 40%,70% { transform: translateX(20px); }  80%,100% { transform: translateX(0); } }
+ 
+.bee-playhead { animation: bee-head var(--bee-loop) infinite; }
+@keyframes bee-head { 0%,34% { opacity: .35; } 37% { opacity: 1; } 55%,100% { opacity: .35; } }
+ 
+.bee-spark { transform-box: fill-box; transform-origin: center; opacity: 0; animation: bee-spark var(--bee-loop) infinite; }
+@keyframes bee-spark { 0%,35% { opacity: 0; transform: scale(.2); } 37% { opacity: 1; transform: scale(1); } 46%,100% { opacity: 0; transform: scale(1.8); } }
+ 
+@media (max-width: 800px) { .hero-bee { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  .bee-path { animation: none; transform: translate(1150px, 458px); }
+  .bee-bob, .bee-wing, .clip-l, .clip-r, .bee-playhead, .bee-spark { animation: none; }
+  .clip-l { transform: translateX(-20px); } .clip-r { transform: translateX(20px); }
+}
 </style>
 </head>
 <body>
@@ -162,9 +209,61 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-video-wrap">
-    <video autoplay muted loop playsinline>
-      <source src="https://www.pexels.com/download/video/35573071/" type="video/mp4">
-    </video>
+      <svg class="hero-bee" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="bee-comb" width="34.64" height="60" patternUnits="userSpaceOnUse">
+          <path d="M17.32 10 L34.64 20 V40 L17.32 50 L0 40 V20 Z M17.32 0 V10 M17.32 50 V60" fill="none" stroke="var(--bee-comb)" stroke-width="1.2"/>
+        </pattern>
+        <clipPath id="bee-body"><ellipse cx="0" cy="0" rx="17" ry="11"/></clipPath>
+        <clipPath id="clip-left-half"><rect x="0" y="0" width="1150" height="900"/></clipPath>
+        <clipPath id="clip-right-half"><rect x="1150" y="0" width="450" height="900"/></clipPath>
+      </defs>
+ 
+      <rect width="1600" height="900" fill="url(#bee-comb)"/>
+ 
+      <!-- timeline -->
+      <rect x="815" y="474" width="670" height="60" rx="10" fill="#000" opacity=".35"/>
+      <!-- one continuous clip, drawn twice; each copy shows one half, and the halves slide apart at the cut -->
+      <g class="clip-l" clip-path="url(#clip-left-half)">
+        <rect x="830" y="482" width="640" height="44" rx="7" fill="var(--bee-accent)"/>
+        <line x1="844" y1="504" x2="1456" y2="504" stroke="var(--bee-ink)" stroke-opacity=".35" stroke-width="12" stroke-dasharray="2 16"/>
+      </g>
+      <g class="clip-r" clip-path="url(#clip-right-half)">
+        <rect x="830" y="482" width="640" height="44" rx="7" fill="var(--bee-accent)"/>
+        <line x1="844" y1="504" x2="1456" y2="504" stroke="var(--bee-ink)" stroke-opacity=".35" stroke-width="12" stroke-dasharray="2 16"/>
+      </g>
+ 
+      <g class="bee-playhead">
+        <line x1="1150" y1="462" x2="1150" y2="546" stroke="var(--bee-text)" stroke-width="2.5"/>
+        <path d="M1141 540 L1159 540 L1150 553 Z" fill="var(--bee-text)"/>
+      </g>
+ 
+      <g class="bee-spark" stroke="var(--bee-text)" stroke-width="2.5" stroke-linecap="round">
+        <line x1="1150" y1="440" x2="1150" y2="420"/><line x1="1128" y1="448" x2="1112" y2="436"/>
+        <line x1="1172" y1="448" x2="1188" y2="436"/><line x1="1124" y1="468" x2="1106" y2="474"/>
+        <line x1="1176" y1="468" x2="1194" y2="474"/>
+      </g>
+ 
+      <!-- bee, facing right -->
+      <g class="bee-path">
+        <g transform="scale(1.5)">
+          <g class="bee-bob">
+            <g class="bee-wing back"><ellipse cx="-2" cy="-16" rx="7" ry="13" fill="#fff" opacity=".55"/></g>
+            <g class="bee-wing"><ellipse cx="4" cy="-16" rx="7" ry="13" fill="#fff" opacity=".8"/></g>
+            <g clip-path="url(#bee-body)">
+              <rect x="-20" y="-12" width="40" height="24" fill="var(--bee-accent)"/>
+              <rect x="-9" y="-12" width="5" height="24" fill="var(--bee-ink)"/>
+              <rect x="2" y="-12" width="5" height="24" fill="var(--bee-ink)"/>
+            </g>
+            <path d="M-17 0 L-24 -2 L-24 2 Z" fill="var(--bee-ink)"/>
+            <circle cx="19" cy="-2" r="8" fill="var(--bee-ink)"/>
+            <circle cx="22" cy="-4" r="2" fill="#fff"/>
+            <path d="M22 -9 Q27 -17 32 -15 M19 -9 Q21 -18 26 -19" fill="none" stroke="var(--bee-ink)" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
